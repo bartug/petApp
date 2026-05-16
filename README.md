@@ -1,97 +1,97 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# petApp 🐾
 
-# Getting Started
+Tamagotchi tarzı sanal evcil hayvan bakım oyunu. Beslenme, oyun, uyku gibi ihtiyaçları zamanla azalan bir peti büyütüyorsun. React Native + TypeScript ile yazıldı; iOS & Android destekli.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Tech Stack
 
-## Step 1: Start Metro
+| Katman | Teknoloji |
+|--------|-----------|
+| Framework | React Native 0.85, React 19 |
+| Dil | TypeScript 5.8 |
+| Navigation | @react-navigation v7 (bottom-tabs + native-stack) |
+| State | Zustand 5 + react-native-mmkv (persisted) |
+| Animasyon | Lottie, react-native-svg, react-native-gesture-handler |
+| Servisler | Firebase, Push notifications, IAP, Ads |
+| Build | Metro, Babel, Jest |
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Klasör Yapısı
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+```
+src/
+├── app/              # App entry, providers, lifecycle, intervention host
+├── navigation/       # Root + Tab navigator
+├── screens/          # Sayfalar
+├── components/       # Reusable UI
+├── game/             # Oyun mantığı: actions, decay, economy, constants
+├── store/            # Zustand stores: petStore, userStore, persist
+├── services/         # firebase, notifications, ads, iap, sync
+├── theme/            # colors, typography, spacing
+├── types/            # pet, user, iap
+└── assets/           # Lottie & görseller
+```
 
-```sh
-# Using npm
+## Gereksinimler
+
+| Araç | Versiyon |
+|------|----------|
+| Node.js | ≥ 22.11 |
+| npm | 10+ |
+| Xcode | 16+ (iOS) |
+| CocoaPods | 1.15+ |
+| Android Studio | Hedgehog+ |
+| JDK | 17+ |
+
+## Hızlı Başlangıç
+
+### 1. Bağımlılıkları yükle
+```bash
+npm install
+```
+
+### 2. iOS için pod yükle
+```bash
+cd ios && pod install && cd ..
+```
+
+### 3. Metro bundler'ı başlat
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### 4. Yeni bir terminalde uygulamayı çalıştır
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+**iOS:**
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Android:**
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Test
 
-## Step 3: Modify your app
+```bash
+npm test
+```
 
-Now that you have successfully run the app, let's make changes!
+Jest ile birim testleri — `__tests__/actions.test.ts`, `__tests__/decay.test.ts`.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Lint
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```bash
+npm run lint
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Oyun Mekaniği — Kısa
 
-## Congratulations! :tada:
+- **Decay**: Açlık, mutluluk, enerji metrikleri zamanla azalır (`src/game/decay.ts`).
+- **Actions**: Besleme, oyun, uyutma gibi etkileşimler değerleri yükseltir (`src/game/actions.ts`).
+- **Economy**: Para birimi, oyun içi satın alma ve ödüller (`src/game/economy.ts`).
+- **Persistence**: MMKV ile yerel kalıcı depolama; uygulama kapansa bile pet devam eder.
+- **Push notifications**: Pet'in ihtiyacı arttığında hatırlatma bildirimi.
 
-You've successfully run and modified your React Native App. :partying_face:
+## Lisans
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+MIT

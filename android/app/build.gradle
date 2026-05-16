@@ -77,10 +77,10 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.petapp"
+    namespace "com.pocketpet.app"
     defaultConfig {
-        applicationId "com.petapp"
-        minSdkVersion rootProject.ext.minSdkVersion
+        applicationId "com.pocketpet.app"
+        minSdkVersion 24
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
@@ -117,3 +117,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply plugin: 'com.google.gms.google-services'
